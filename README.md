@@ -114,4 +114,4 @@ Restrict API keys and backend endpoints to authorized domains only.
 
 Avoid committing dist/ or build/ folders to the repository.
 
-Run ESLint and TypeScript checks regularly to maintain code quality.
+Run ESLint and TypeScript checks regularly to maintain code quality.# iziSupport-react
