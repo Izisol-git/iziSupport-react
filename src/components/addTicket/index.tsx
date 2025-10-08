@@ -283,6 +283,9 @@ const ChatModal: React.FC<ChatModalProps> = ({ ticket, onClose, currentUserId, t
                                             </div>
                                         )}
                                     </div>
+
+
+
                                 </div>
                             </div>
                         );
