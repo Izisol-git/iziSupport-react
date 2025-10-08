@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-blue: #4f45b6;
+  --color-yellow: #f8c140;
+  --color-black: #252525;
+  --color-green: #86f552;
+  --color-red: #f84040;
+  --color-orange: #f84040;
+  --color-cyan: #64c4f7;
+  --color-bg: #ffffff;
+  --color-light: #ffffff;
+  --color-dark1: #2e293e;
+  --color-dark2: #1e192a;
+  --color-gray1: #f5effc;
+  --color-gray2: #eceefb;
+  --color-gray3: #d1d1d1;
+  --color-gray4: #a098ae;
+  --color-primary: #5a55d2;
+}
+
+.dark {
+  --color-bg: #261e35;
+}
+
+html,
+body {
+  font-family: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  min-width: 320px; /* Minimal kenglik */
+  overflow-x: auto; /* 320px dan kichik ekranlarda scroll ishlasin */
+  background-color: var(--color-bg);
+  color: var(--color-black);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body.dark {
+  color: var(--color-light);
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url("/fonts/Poppins-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url("/fonts/Poppins-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url("/fonts/Poppins-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url("/fonts/Poppins-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Message input focus styles */
+.message-input:focus {
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Smooth transitions */
+* {
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
