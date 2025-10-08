@@ -117,3 +117,4 @@ Avoid committing dist/ or build/ folders to the repository.
 Run ESLint and TypeScript checks regularly to maintain code quality.# iziSupport-react
 # iziSupport-react
 # iziSupport-react
+# iziSupport-react
