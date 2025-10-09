@@ -311,6 +311,9 @@ const Category: React.FC = () => {
                 />
             )}
         </div>
+
+
+
     );
 };
 
