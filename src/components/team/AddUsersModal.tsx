@@ -28,7 +28,8 @@ const AddUsersModal: React.FC<AddUsersModalProps> = ({ teamId, onClose, onUsersA
             Accept: "application/json",
           },
         });
-        setUsers(res.data.users || []);
+        setUsers(res.data.users.data || []);
+        console.log(res);
       } catch (err) {
         console.error("Error fetching users:", err);
         toast.error("Failed to load users");
@@ -45,7 +46,7 @@ const AddUsersModal: React.FC<AddUsersModalProps> = ({ teamId, onClose, onUsersA
     );
   };
 
-  const filteredUsers = users.filter((user) =>
+  const filteredUsers = users?.filter((user) =>
     user.name.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
@@ -103,6 +104,7 @@ const AddUsersModal: React.FC<AddUsersModalProps> = ({ teamId, onClose, onUsersA
           </button>
         </div>
         <form onSubmit={handleSubmit} className="space-y-4">
+
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">Select Users</label>
             <div className="relative">
@@ -142,22 +144,25 @@ const AddUsersModal: React.FC<AddUsersModalProps> = ({ teamId, onClose, onUsersA
               </div>
             )}
           </div>
+
+
           <div className="flex justify-end gap-2">
             <button
-              type="button"
-              onClick={onClose}
-              className="px-4 py-2 text-sm font-medium bg-gray-200 text-gray-600 rounded hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
-              disabled={loading}
+                type="button"
+                onClick={onClose}
+                className="px-4 py-2 text-sm font-medium bg-gray-200 text-gray-600 rounded hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                disabled={loading}
             >
               Cancel
             </button>
             <button
-              type="submit"
-              className="px-4 py-2 text-sm font-medium bg-blue-600 text-white rounded hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-blue-400"
-              disabled={loading}
+                type="submit"
+                className="px-4 py-2 text-sm font-medium bg-blue text-light rounded hover:opacity-80 focus:outline-none focus:ring-2 focus:ring-blue disabled:opacity-50"
+                disabled={loading}
             >
               {loading ? "Adding..." : "Add Users"}
             </button>
+
           </div>
         </form>
       </div>

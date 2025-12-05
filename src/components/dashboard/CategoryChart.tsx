@@ -1,6 +1,7 @@
 import type { CategoryStat } from '@/interface';
 import { Doughnut } from 'react-chartjs-2';
 import { Chart, ArcElement, Tooltip, Legend } from 'chart.js';
+import {useTheme} from "@/context/ThemeContext.tsx";
 
 Chart.register(ArcElement, Tooltip, Legend);
 
@@ -9,6 +10,7 @@ interface CategoryChartProps {
 }
 
 const CategoryChart: React.FC<CategoryChartProps> = ({ stats }) => {
+  const {theme} = useTheme();
   const data = {
     labels: stats.map(stat => stat.category_name),
     datasets: [
@@ -21,13 +23,15 @@ const CategoryChart: React.FC<CategoryChartProps> = ({ stats }) => {
     ],
   };
 
+
+
   const options = {
     responsive: true,
     maintainAspectRatio: false,
     plugins: {
       legend: {
         position: "bottom" as const,
-        labels: { color: "#1f2937", font: { size: 12 } },
+        labels: { color: theme === 'light' ? '#1f2937' : '#fff', font: { size: 12 } },
       },
     },
   };

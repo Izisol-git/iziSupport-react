@@ -34,11 +34,11 @@ const UserFilters: React.FC<UserFiltersProps> = ({
   setPerPage,
 }) => {
   const debouncedSearch = useDebounce(searchQuery, 500);
-  const { token } = useAuth();
+  const { token , user } = useAuth();
   const [roles, setRoles] = useState<UserRole[]>([]);
 
   useEffect(() => {
-    if (token) {
+    if (token && user?.role === 'superadmin') {
       const fetchRoles = async () => {
         try {
           const response = await fetch(`${import.meta.env.VITE_API_URL}/roles`, {

@@ -11,7 +11,7 @@ interface NotificationTableProps {
   paginationLinks: PaginationLink[];
   onPageChange: (url: string | null) => void;
   onMarkAsRead: (id: string) => void;
-  loading: boolean; 
+  loading?: boolean;
 }
 
 export default function NotificationTable({
@@ -21,9 +21,10 @@ export default function NotificationTable({
   paginationLinks,
   onPageChange,
   onMarkAsRead,
-  loading, 
+  loading,
 }: NotificationTableProps) {
   const [isMobile, setIsMobile] = useState(false);
+
 
   useEffect(() => {
     const checkScreenSize = () => {
@@ -71,20 +72,20 @@ export default function NotificationTable({
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="border-b border-gray-200">
-                <th className="text-left py-3 px-4 lg:py-4 lg:px-6 text-xs lg:text-sm font-medium text-gray-600">
+              <tr className="border-b border-gray-200 ">
+                <th className="text-left py-3 px-4 lg:py-4 lg:px-6 text-xs lg:text-sm font-medium text-gray-600 dark:text-white">
                   Ticket ID
                 </th>
-                <th className="text-left py-3 px-4 lg:py-4 lg:px-6 text-xs lg:text-sm font-medium text-gray-600">
+                <th className="text-left py-3 px-4 lg:py-4 lg:px-6 text-xs lg:text-sm font-medium text-gray-600 dark:text-white">
                   Xabar
                 </th>
-                <th className="hidden md:table-cell text-left py-3 px-4 lg:py-4 lg:px-6 text-xs lg:text-sm font-medium text-gray-600">
+                <th className="hidden md:table-cell text-left py-3 px-4 lg:py-4 lg:px-6 text-xs lg:text-sm font-medium text-gray-600 dark:text-white">
                   Tavsif
                 </th>
-                <th className="text-left py-3 px-4 lg:py-4 lg:px-6 text-xs lg:text-sm font-medium text-gray-600">
+                <th className="text-left py-3 px-4 lg:py-4 lg:px-6 text-xs lg:text-sm font-medium text-gray-600 dark:text-white">
                   Sana
                 </th>
-                <th className="text-left py-3 px-4 lg:py-4 lg:px-6 text-xs lg:text-sm font-medium text-gray-600">
+                <th className="text-left py-3 px-4 lg:py-4 lg:px-6 text-xs lg:text-sm font-medium text-gray-600 dark:text-white">
                   Holat
                 </th>
               </tr>
@@ -120,7 +121,7 @@ export default function NotificationTable({
       )}
 
       <div className="flex flex-col sm:flex-row items-center justify-between px-3 sm:px-4 lg:px-6 py-4 border-t border-gray-200 gap-4 sm:gap-0">
-        <div className="text-sm text-gray-600">
+        <div className="text-sm text-gray-600 dark:text-white">
           Jami bildirishnomalar:{' '}
           {loading ? <span className="animate-pulse">...</span> : notifications.length || 0}
         </div>

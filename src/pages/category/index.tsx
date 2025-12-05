@@ -42,9 +42,10 @@ const Category: React.FC = () => {
         category: null,
     });
 
-    const {token, logout} = useAuth();
+    const {token, logout , user} = useAuth();
 
     const fetchRoles = async () => {
+        if (!token || user?.role !== 'superadmin') return;
         try {
             const res = await fetch(`${import.meta.env.VITE_API_URL}/roles`, {
                 headers: {
@@ -92,6 +93,7 @@ const Category: React.FC = () => {
 
     const fetchCategories = async (page: number = 1) => {
         setLoading(true);
+        // if (!token || user?.role !== 'superadmin') return;
         try {
             const res = await fetch(
                 `${import.meta.env.VITE_API_URL}/categories?page=${page}`,
@@ -158,9 +160,9 @@ const Category: React.FC = () => {
     };
 
     return (
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4 sm:p-6 w-full mx-auto">
+        <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4 sm:p-6 w-full mx-auto dark:bg-bgDarkTwo">
             <div className="flex flex-col sm:flex-row justify-between items-center mb-4 sm:mb-6 gap-4">
-                <h2 className="text-lg sm:text-xl font-semibold text-gray-900">Kategoriyalar</h2>
+                <h2 className="text-lg sm:text-xl font-semibold text-gray-900 dark:text-gray-300">Kategoriyalar</h2>
                 <button
                     onClick={() =>
                         setModalInfo({isOpen: true, type: "create", category: null})
@@ -186,13 +188,13 @@ const Category: React.FC = () => {
                 <table className="w-full">
                     <thead className={`${loading ? "hidden" : ""}`}>
                     <tr className="border-b border-gray-200 hidden sm:table-row">
-                        <th className="text-left py-3 sm:py-4 px-4 sm:px-6 text-xs sm:text-sm font-medium text-gray-600">ID</th>
-                        <th className="text-left py-3 sm:py-4 px-4 sm:px-6 text-xs sm:text-sm font-medium text-gray-600">Kategoriya
+                        <th className="text-left py-3 sm:py-4 px-4 sm:px-6 text-xs sm:text-sm font-medium text-gray-600  dark:text-gray-300">ID</th>
+                        <th className="text-left py-3 sm:py-4 px-4 sm:px-6 text-xs sm:text-sm font-medium text-gray-600  dark:text-gray-300">Kategoriya
                             nomi
                         </th>
-                        <th className="text-left py-3 sm:py-4 px-4 sm:px-6 text-xs sm:text-sm font-medium text-gray-600">Rol</th>
-                        <th className="text-left py-3 sm:py-4 px-4 sm:px-6 text-xs sm:text-sm font-medium text-gray-600">Yaratilgan</th>
-                        <th className="text-left py-3 sm:py-4 px-4 sm:px-6 text-xs sm:text-sm font-medium text-gray-600">Harakatlar</th>
+                        {/*<th className="text-left py-3 sm:py-4 px-4 sm:px-6 text-xs sm:text-sm font-medium text-gray-600">Rol</th>*/}
+                        <th className="text-left py-3 sm:py-4 px-4 sm:px-6 text-xs sm:text-sm font-medium text-gray-600  dark:text-gray-300">Yaratilgan</th>
+                        <th className="text-left py-3 sm:py-4 px-4 sm:px-6 text-xs sm:text-sm font-medium text-gray-600  dark:text-gray-300">Harakatlar</th>
                     </tr>
                     </thead>
                     <tbody>
@@ -202,18 +204,18 @@ const Category: React.FC = () => {
                         categories.map((category) => (
                             <tr
                                 key={category.id}
-                                className="border-b border-gray-100 hover:bg-gray-50 transition-colors flex flex-col sm:table-row"
+                                className="border-b border-gray-100 hover:bg-gray-50 dark:hover:bg-gray-600 transition-colors flex flex-col sm:table-row"
                             >
-                                <td className="py-3 sm:py-4 px-4 sm:px-6 text-xs sm:text-sm text-gray-600">
+                                <td className="py-3 sm:py-4 px-4 sm:px-6 text-xs sm:text-sm text-gray-600 dark:text-gray-300">
                                     <span className="sm:hidden font-medium">ID: </span>{category.id}
                                 </td>
-                                <td className="py-3 sm:py-4 px-4 sm:px-6 text-xs sm:text-sm text-gray-900">
+                                <td className="py-3 sm:py-4 px-4 sm:px-6 text-xs sm:text-sm text-gray-900 dark:text-gray-300">
                                     <span className="sm:hidden font-medium">Nomi: </span>{category.name}
                                 </td>
-                                <td className="py-3 sm:py-4 px-4 sm:px-6 text-xs sm:text-sm text-gray-600">
-                                    <span className="sm:hidden font-medium">Rol: </span>{getRoleName(category.role_id)}
-                                </td>
-                                <td className="py-3 sm:py-4 px-4 sm:px-6 text-xs sm:text-sm text-gray-600">
+                                {/*<td className="py-3 sm:py-4 px-4 sm:px-6 text-xs sm:text-sm text-gray-600">*/}
+                                {/*    <span className="sm:hidden font-medium">Rol: </span>{getRoleName(category.role_id)}*/}
+                                {/*</td>*/}
+                                <td className="py-3 sm:py-4 px-4 sm:px-6 text-xs sm:text-sm text-gray-600 dark:text-gray-300">
                                     <span className="sm:hidden font-medium">Yaratilgan: </span>
                                     {new Date(category.created_at).toLocaleDateString("uz-UZ", {
                                         day: "2-digit",
@@ -221,7 +223,7 @@ const Category: React.FC = () => {
                                         year: "numeric",
                                     })}
                                 </td>
-                                <td className="py-3 sm:py-4 px-4 sm:px-6 text-xs sm:text-sm">
+                                <td className="py-3 sm:py-4 px-4 sm:px-6 text-xs sm:text-sm dark:text-gray-300">
                                     <div className="flex gap-2">
                                         <button
                                             onClick={() =>

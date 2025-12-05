@@ -68,7 +68,7 @@ interface UserFormModalProps {
     user: User | null;
     onClose: () => void;
     onConfirm: (updatedUser?: User) => void;
-    fetchUsers: (obg:object) => void
+    fetchUsers: (page:number, searchQuery:string, roleFilter:string, perPage:number) => void
 }
 
 const UserFormModal: React.FC<UserFormModalProps> = ({
@@ -204,12 +204,9 @@ const UserFormModal: React.FC<UserFormModalProps> = ({
 
                 // console.log(response.ok)
                 if (response.ok && data.user && isCreate) {
-                    fetchUsers({
-                        pageNum: 1,
-                        query: "",
-                        role: "",
-                        itemsPerPage: 10
-                    })
+                    fetchUsers(
+                         1, "", "", 10
+                    )
                 }
 
                 if (response.ok && data.user) {
@@ -293,7 +290,7 @@ const UserFormModal: React.FC<UserFormModalProps> = ({
             onClick={handleBackdropClick}
         >
             <div
-                className="bg-white dark:bg-gray-800 text-black dark:text-white p-6 rounded-[16px] w-full max-w-[90%] sm:max-w-[420px] shadow-xl"
+                className="bg-white dark:bg-bgDarkTwo text-black dark:text-white p-6 rounded-[16px] w-full max-w-[90%] sm:max-w-[420px] shadow-xl"
                 onClick={(e) => e.stopPropagation()}
             >
                 <h2 className="text-lg sm:text-xl font-semibold mb-4 sm:mb-6 text-center">
@@ -310,7 +307,7 @@ const UserFormModal: React.FC<UserFormModalProps> = ({
                             onChange={formik.handleChange}
                             onBlur={formik.handleBlur}
                             placeholder="Foydalanuvchi ismi"
-                            className="w-full px-3 py-2 rounded-md bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 focus:outline-none focus:ring-2 focus:ring-purple-600 placeholder:text-gray-500 dark:placeholder:text-gray-400 text-sm sm:text-base"
+                            className="w-full px-3 py-2 rounded-md bg-gray-100 dark:bg-bgDarkTwo border border-gray-300 dark:border-gray-600 focus:outline-none focus:ring-2 focus:ring-purple-600 placeholder:text-gray-500 dark:placeholder:text-gray-400 text-sm sm:text-base"
                             required
                         />
                         {formik.touched.name && formik.errors.name && (

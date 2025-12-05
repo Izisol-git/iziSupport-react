@@ -1,5 +1,5 @@
 
-import { useState, useEffect } from "react";
+import {useState, useEffect, useRef} from "react";
 import axios from "axios";
 import { toast } from "react-toastify";
 import { useAuth } from "@/context/AuthContext";
@@ -10,6 +10,7 @@ import UpdatePermissionsModal from "@/components/team/UpdatePermissionsModal";
 import TaskListModal from "./TaskListModal";
 import type { TeamProps, TeamUser, TeamResponse } from "@/interface";
 import { Plus, Search } from "lucide-react";
+
 
 const Team = () => {
   const { token, user, logout } = useAuth();
@@ -25,6 +26,13 @@ const Team = () => {
   const [selectedUser, setSelectedUser] = useState<TeamUser | null>(null);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [deleteTeamId, setDeleteTeamId] = useState<number | null>(null);
+  const scrollChatRef = useRef<HTMLDivElement | null>(null);
+  const [selectedUsers, setSelectedUsers] = useState<TeamUser[] | null >([]);
+  const [showDiscussionModal, setShowDiscussionModal] = useState(false);
+  const [isExpanded, setIsExpanded] = useState<number | null>(null);
+
+
+
 
   const api = axios.create({
     baseURL: `${import.meta.env.VITE_API_URL}`,
@@ -41,7 +49,7 @@ const Team = () => {
     }
     setLoading(true);
     try {
-      const res = await api.get<TeamResponse>("/teams");
+      const res = await api.get<TeamResponse>(`/${user?.role === "user" ? "teams/my-teams" : "teams"}`);
       setTeams(res.data.teams.data);
 
       if (res.status === 202) {
@@ -120,16 +128,24 @@ const Team = () => {
     team.name.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
+
+  const scrollBottom = () => {
+    const chat = scrollChatRef.current
+    if (chat) {
+      chat.scrollTop = chat.scrollHeight
+    }
+  }
+
   return (
-    <div className="flex h-screen bg-gray-50 rounded-[ ] ">
-      <div className="w-80 bg-white border-r border-gray-200 flex flex-col">
+    <div className="flex h-[calc(100dvh-120px)] bg-gray-50 rounded-[ ] ">
+      <div className="w-80 bg-white  border-r border-gray-200 flex flex-col dark:bg-bgDarkTwo">
         <div className="p-4 border-b border-gray-200">
           <div className="flex items-center justify-between mb-4">
-            <h1 className="text-xl font-semibold text-gray-900">Teams</h1>
-            {user && (user.name === "superadmin" || user.id) && (
+            <h1 className="text-xl font-semibold text-gray-900 dark:text-gray-300">Teams</h1>
+            {user && user.role === "superadmin" && (
               <button
                 onClick={() => setShowAddTeamModal(true)}
-                className="p-2 bg-blue text-white rounded-lg hover:bg-blue"
+                className="p-2 bg-teal-500 text-white rounded-lg hover:bg-teal-600"
                 aria-label="Create Team"
               >
                 <Plus size={16} />
@@ -137,13 +153,13 @@ const Team = () => {
             )}
           </div>
           <div className="relative">
-            <Search className="w-4 h-4 absolute left-3 top-3 text-gray-400" />
+            <Search className="w-4 h-4 absolute left-3 top-3 text-gray-400 dark:text-gray-100" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search teams..."
-              className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue"
+              className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue dark:bg-[#B7B7B7] dark:border-[#B7B7B7] dark:placeholder-gray-700"
             />
           </div>
         </div>
@@ -160,6 +176,8 @@ const Team = () => {
                 key={team.id}
                 team={team}
                 currentUser={user ? { id: Number(user.id), role: user.name } : null}
+                setIsExpanded={(val:number)=>setIsExpanded(val)}
+                isExpanded={isExpanded}
                 onDelete={() => {
                   setDeleteTeamId(team.id);
                   setShowDeleteModal(true);
@@ -168,12 +186,18 @@ const Team = () => {
                 onUpdatePermissions={handleUpdatePermissions}
                 onShowTasks={handleShowTasks}
                 isSelected={selectedTeamId === team.id}
+                setSelectedUsers={(value:TeamUser[])=> {
+                  setSelectedUsers(value)
+                  console.log(value)
+                }}
+                setShowDiscussionModal={(val:boolean)=>setShowDiscussionModal(val)}
+                showDiscussionModal={showDiscussionModal}
               />
             ))
           )}
         </div>
       </div>
-      <div className="flex-1 flex flex-col">
+      <div ref={scrollChatRef} className="flex-1 flex flex-col h-full  overflow-y-scroll dark:bg-bgDarkTwo">
         {showAddTeamModal && (
           <AddTeamModal
             onClose={() => setShowAddTeamModal(false)}
@@ -205,11 +229,17 @@ const Team = () => {
             token={token || ""}
             currentUser={user ? { id: Number(user.id), role: user.name } : null}
             onClose={() => setShowTaskListModal(false)}
+            scrollBottom={scrollBottom}
+            selectedUsers={selectedUsers}
+            showDiscussionModal={showDiscussionModal}
+            setShowDiscussionModal={(val)=>setShowDiscussionModal(val)}
+
+
           />
         )}
         {showDeleteModal && deleteTeamId && (
           <div
-            className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50"
+            className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 "
             role="dialog"
             aria-labelledby="delete-modal-title"
             aria-modal="true"

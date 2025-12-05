@@ -33,7 +33,7 @@ const Department: React.FC = () => {
     department: DepartmentType | null;
   }>({ isOpen: false, type: null, department: null }); 
 
-  const { token , logout  } = useAuth();
+  const { token   } = useAuth();
 
   const fetchDepartments = async (page: number = 1, query: string = '') => {
     setLoading(true);
@@ -59,34 +59,34 @@ const Department: React.FC = () => {
           links: data.departments.links,
           total: data.departments.total,
         });
-        if (res.status === 200 || res.status === 201) {
-          toast.success("Ticket muvaffaqiyatli qo'shildi!");
-        }
-        if (res.status === 202) {
-          toast.info('Ticket qabul qilindi, lekin qo\'shimcha tekshiruv talab qilinadi.');
-        }
-        if (res.status === 204) {
-          toast.warning('Ticket qabul qilindi, lekin hech qanday kontent qaytarilmadi.');
-        }
-        if (res.status >= 400 && res.status < 500) {
-          toast.error('Ticket yaratishda mijoz xatosi yuz berdi.');
-        }
-        if (res.status >= 500) {
-          toast.error('Serverda ticket yaratishda xatolik yuz berdi.');
-        }
-        if (res.status === 304) {
-          toast.info('Ticket yaratishda o\'zgartirishlar saqlanmadi (304 Not Modified).');
-        }
-        if (res.status === 301 || res.status === 302) {
-          toast.info('Ticket yaratishda yo\'naltirish yuz berdi.');
-        }
-        if (res.status === 403) {
-          toast.error('Ticket yaratishda ruxsat rad etildi (403 Forbidden).');
-        }
-        if (res.status === 401) {
-          logout();
-          toast.error('Ticket yaratishda avtorizatsiya xatosi (401 Unauthorized).');
-        }
+        // if (res.status === 200 || res.status === 201) {
+        //   toast.success("Ticket muvaffaqiyatli qo'shildi!");
+        // }
+        // if (res.status === 202) {
+        //   toast.info('Ticket qabul qilindi, lekin qo\'shimcha tekshiruv talab qilinadi.');
+        // }
+        // if (res.status === 204) {
+        //   toast.warning('Ticket qabul qilindi, lekin hech qanday kontent qaytarilmadi.');
+        // }
+        // if (res.status >= 400 && res.status < 500) {
+        //   toast.error('Ticket yaratishda mijoz xatosi yuz berdi.');
+        // }
+        // if (res.status >= 500) {
+        //   toast.error('Serverda ticket yaratishda xatolik yuz berdi.');
+        // }
+        // if (res.status === 304) {
+        //   toast.info('Ticket yaratishda o\'zgartirishlar saqlanmadi (304 Not Modified).');
+        // }
+        // if (res.status === 301 || res.status === 302) {
+        //   toast.info('Ticket yaratishda yo\'naltirish yuz berdi.');
+        // }
+        // if (res.status === 403) {
+        //   toast.error('Ticket yaratishda ruxsat rad etildi (403 Forbidden).');
+        // }
+        // if (res.status === 401) {
+        //   logout();
+        //   toast.error('Ticket yaratishda avtorizatsiya xatosi (401 Unauthorized).');
+        // }
       } else {
         toast.error(data.message || "Bo'limlarni olishda xatolik");
       }
@@ -111,17 +111,18 @@ const Department: React.FC = () => {
   const debouncedFetchDepartments = debounce((query: string) => {
     fetchDepartments(1, query);
   }, 500);
-  useEffect(() => {
-    if (token) fetchDepartments();
-  }, [token]);
+  // useEffect(() => {
+  //   if (token) fetchDepartments();
+  // }, [token]);
 
   useEffect(() => {
-    if (token && searchQuery) {
+    if (token) {
       debouncedFetchDepartments(searchQuery);
-    } else if (token) {
-      fetchDepartments();
     }
   }, [searchQuery, token]);
+
+
+  console.log(searchQuery);
 
   const handleClose = () => {
     setModalInfo({ isOpen: false, type: null, department: null });
@@ -145,9 +146,9 @@ const Department: React.FC = () => {
   };
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+    <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6 dark:bg-bgDarkTwo">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
-        <h2 className="text-xl font-semibold text-gray-900">Bo'limlar</h2>
+        <h2 className="text-xl font-semibold text-gray-900 dark:text-gray-300 ">Bo'limlar</h2>
         <div className="flex items-center gap-4 w-full sm:w-auto">
           <div className="relative flex-1 sm:flex-none">
             <input
@@ -173,10 +174,10 @@ const Department: React.FC = () => {
         <table className="w-full">
           <thead>
             <tr className="border-b border-gray-200">
-              <th className="text-left py-4 px-6 text-sm font-medium text-gray-600">ID</th>
-              <th className="text-left py-4 px-6 text-sm font-medium text-gray-600">Nomi</th>
-              <th className="text-left py-4 px-6 text-sm font-medium text-gray-600">Yaratilgan</th>
-              <th className="text-left py-4 px-6 text-sm font-medium text-gray-600">Yangilangan</th>
+              <th className="text-left py-4 px-6 text-sm font-medium text-gray-600 dark:text-gray-300">ID</th>
+              <th className="text-left py-4 px-6 text-sm font-medium text-gray-600 dark:text-gray-300">Nomi</th>
+              <th className="text-left py-4 px-6 text-sm font-medium text-gray-600 dark:text-gray-300">Yaratilgan</th>
+              <th className="text-left py-4 px-6 text-sm font-medium text-gray-600 dark:text-gray-300">Yangilangan</th>
               <th className="w-20"></th>
             </tr>
           </thead>
@@ -185,26 +186,26 @@ const Department: React.FC = () => {
               <DepartmentSkeleton />
             ) : (
               departments.map((dept) => (
-                <tr key={dept.id} className="border-b border-gray-100 hover:bg-gray-50">
-                  <td className="py-4 px-6 text-sm text-gray-900 font-medium">#{dept.id}</td>
-                  <td className="py-4 px-6">
+                <tr key={dept.id} className="border-b border-gray-100 hover:bg-gray-50 dark:hover:bg-gray-600 ">
+                  <td className="py-4 px-6 text-sm text-gray-900 font-medium dark:text-gray-300">#{dept.id}</td>
+                  <td className="py-4 px-6 ">
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center">
                         <span className="text-purple-600 font-medium">{dept.name.charAt(0)}</span>
                       </div>
                       <div>
-                        <div className="font-medium text-gray-900">{dept.name}</div>
+                        <div className="font-medium text-gray-900 dark:text-gray-300">{dept.name}</div>
                       </div>
                     </div>
                   </td>
-                  <td className="py-4 px-6 text-sm text-gray-600">
+                  <td className="py-4 px-6 text-sm text-gray-600 dark:text-gray-300">
                     {new Date(dept.created_at).toLocaleDateString('uz-UZ', {
                       day: '2-digit',
                       month: '2-digit',
                       year: 'numeric',
                     })}
                   </td>
-                  <td className="py-4 px-6 text-sm text-gray-600">
+                  <td className="py-4 px-6 text-sm text-gray-600 dark:text-gray-300">
                     {new Date(dept.updated_at).toLocaleDateString('uz-UZ', {
                       day: '2-digit',
                       month: '2-digit',

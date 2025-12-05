@@ -30,6 +30,7 @@ const Users: React.FC = () => {
   const [roleFilter, setRoleFilter] = useState("");
   const [perPage, setPerPage] = useState(10);
   const [page, setPage] = useState(1);
+  const {user } = useAuth()
   const [modalInfo, setModalInfo] = useState<{
     isOpen: boolean;
     type: "create" | "update" | "delete" | null;
@@ -85,6 +86,7 @@ const Users: React.FC = () => {
             })),
           };
           setUsersData(normalizedUsers);
+          console.log(normalizedUsers)
 
           if (res.status === 202) {
             toast.info('Ticket qabul qilindi, lekin qo\'shimcha tekshiruv talab qilinadi.');
@@ -125,7 +127,7 @@ const Users: React.FC = () => {
   );
 
   useEffect(() => {
-    if (token) fetchUsers(page, searchQuery, roleFilter, perPage);
+    if (token && user?.role === 'superadmin') void fetchUsers(page, searchQuery, roleFilter, perPage);
   }, [fetchUsers, page, searchQuery, roleFilter, perPage]);
 
   const handleClose = () => {
@@ -152,12 +154,12 @@ const Users: React.FC = () => {
   };
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4 sm:p-6 w-full mx-auto">
+    <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4 mt-4 lg:mt-0 sm:p-6 w-full mx-auto dark:bg-bgDarkTwo">
       <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-4 sm:mb-6 gap-4">
-        <h2 className="text-lg sm:text-xl font-semibold text-gray-900">Foydalanuvchilar</h2>
+        <h2 className="text-lg sm:text-xl font-semibold text-gray-900 dark:text-gray-300">Foydalanuvchilar</h2>
         <button
           onClick={() => setModalInfo({ isOpen: true, type: "create", user: null })}
-          className="flex justify-center items-center gap-2 bg-purple-600 hover:bg-purple-700 text-white px-3 py-2 rounded-lg transition text-sm sm:text-base"
+          className="flex justify-center items-center gap-2 bg-purple-600 hover:bg-purple-700   text-white px-3 py-2 rounded-lg transition text-sm sm:text-base"
         >
           <svg
             width="16"
@@ -186,7 +188,7 @@ const Users: React.FC = () => {
         {loading ? (
           <UserSkeleton />
         ) : usersData.data.length === 0 ? (
-          <div className="p-6 text-center text-gray-400">Foydalanuvchilar mavjud emas</div>
+          <div className="p-6 text-center text-gray-400 dark:text-gray-300">Foydalanuvchilar mavjud emas</div>
         ) : (
           <div className="block sm:hidden space-y-4">
             {usersData.data.map((user, index) => (
@@ -202,14 +204,14 @@ const Users: React.FC = () => {
         <table className="w-full hidden sm:table">
           <thead className={`${loading ? "hidden" : ""}`} >
             <tr className="border-b border-gray-200">
-              <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">
+              <th className="text-left py-3 px-4 text-sm font-medium text-gray-600 dark:text-gray-300">
                 Foydalanuvchi
               </th>
-              <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">Email</th>
-              <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">Rol</th>
-              <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">Department</th>
-              <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">Telefon</th>
-              <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">Telegram</th>
+              <th className="text-left py-3 px-4 text-sm font-medium text-gray-600 dark:text-gray-300">Email</th>
+              <th className="text-left py-3 px-4 text-sm font-medium text-gray-600 dark:text-gray-300">Rol</th>
+              <th className="text-left py-3 px-4 text-sm font-medium text-gray-600 dark:text-gray-300">Department</th>
+              <th className="text-left py-3 px-4 text-sm font-medium text-gray-600 dark:text-gray-300">Telefon</th>
+              <th className="text-left py-3 px-4 text-sm font-medium text-gray-600 dark:text-gray-300">Telegram</th>
               <th className="w-20"></th>
             </tr>
           </thead>

@@ -56,7 +56,7 @@ export interface NotificationData {
   user?: { id: number; name: string };
 }
 
-export type Status = "pending" | "done" | "canceled";
+export type Status = "pending" | "done" | "canceled" | "in_process";
 
 export interface Category {
   id: number;
@@ -296,7 +296,20 @@ export interface TopUser {
   ticket_count: number;
 }
 
-
+// export interface User {
+//   id: string;
+//   name: string;
+//   email: string;
+//   role: string;
+//   telegram: string | null;
+//   department?: Department | null;
+//   phone?: string | null;
+//   created_at?: string;
+//   updated_at?: string;
+//   email_verified_at?: string | null;
+//   onEdit?: (user: User) => void;
+//   onDelete?: (user: User) => void;
+// }
 
 export interface UserChat {
   id: number;
@@ -313,32 +326,87 @@ export interface UserChat {
     user_id: number;
   };
 }
+export interface ConversationUser {
+  id: number;
+  name: string;
+  role: string; // "member", "admin", "owner" va hokazo
 
+  pivot: {
+    user_id: number;
+    conversation_id: number;
+    role: string;
+
+    can_send_messages: number;
+    can_add_user: number;
+    can_remove_user: number;
+    can_change_name: number;
+    can_delete_message: number;
+    can_pin_message: number;
+
+    created_at: string | null;
+    updated_at: string | null;
+  };
+}
 export interface Conversation {
   id: number;
-  type: 'private' | 'group';
+  type: "private" | "group";
+  display_name: string;
+  name: string | null;
   created_at: string;
   updated_at: string;
+  creator:{
+    id: number;
+    name: string;
+  }
   pivot?: {
     user_id: number;
     conversation_id: number;
   };
-  users: User[];
-  lastMessage?: Message;
-  unread_count?: number;
+
+  users: ConversationUser[];
+
+  last_message?: {
+    id: number;
+    conversation_id: number;
+    sender_id: number;
+    message: string;
+    created_at: string;
+    updated_at?: string;
+
+    sender?: {
+      id: number;
+      name: string;
+    };
+  };
 }
 
+
 export interface Message {
-  id: number;
   conversation_id: number;
-  user_id: number;
-  message: string;
-  message_type: 'text' | 'image' | 'file' | 'voice';
-  is_read: boolean;
   created_at: string;
+  file_path: string | null;
+  id: number;
+  is_read: boolean;
+  message: string;
+  sender: Sender;
+  sender_id: number;
+  type: "text" | string;
   updated_at: string;
-  user?: User;
 }
+
+interface Sender {
+  created_at: string;
+  department_id: number;
+  email: string;
+  email_verified_at: string | null;
+  id: number;
+  name: string;
+  phone: string;
+  role: string;
+  telegram: string;
+  updated_at: string;
+}
+
 
 export interface ChatState {
   conversations: Conversation[];

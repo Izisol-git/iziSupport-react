@@ -2,6 +2,7 @@ import React, { useRef, useEffect, useState } from "react";
 import axios from "axios";
 import { toast } from "react-toastify";
 import { Paperclip, Send, Trash2 } from "lucide-react";
+import {useTheme} from "@/context/ThemeContext.tsx";
 
 export interface User {
     id: number;
@@ -15,7 +16,7 @@ export interface Ticket {
     department?: { id: number; name: string };
     // priority: string;
     description: string;
-    status: "pending" | "done" | "canceled";
+    status: "pending" | "in_process" | "done" | "canceled";
     response: string | null;
     file: string | null;
     created_at: string;
@@ -51,6 +52,7 @@ const ChatModal: React.FC<ChatModalProps> = ({ ticket, onClose, currentUserId, t
     const [editingFile, setEditingFile] = useState<File | null>(null);
     const [loading, setLoading] = useState(false);
     const fileInputRef = useRef<HTMLInputElement>(null);
+    const {theme} = useTheme();
 
     const validImageExtensions = ['.jpg', '.jpeg', '.png', '.gif'];
     const maxFileSize = 20 * 1024 * 1024;
@@ -187,28 +189,35 @@ const ChatModal: React.FC<ChatModalProps> = ({ ticket, onClose, currentUserId, t
     };
 
     useEffect(() => {
-        document.body.style.overflow = 'hidden';
+        document.documentElement.style.overflow = 'hidden';
+        // document.body.style.overflow = 'hidden';
+        // console.log(document)
+        // console.log(document.body)
+        // console.log(document.documentElement)
+
         return () => {
-            document.body.style.overflow = 'auto';
+            document.documentElement.style.overflow = 'auto';
+            // document.body.style.overflow = 'auto';
         };
     }, []);
 
+
     return (
         <div
-            className="fixed inset-0 z-50 min-h-[60vh] bg-bg/50 backdrop-blur-sm flex items-center justify-center"
+            className="fixed inset-0 z-50 min-h-[60vh] bg-black/50 backdrop-blur-sm flex items-center justify-center "
             onClick={onClose}
         >
             <div
-                className="bg-gray1 dark:bg-dark1 rounded-lg w-full max-w-md h-[90vh] flex flex-col shadow-md overflow-hidden"
+                className="bg-white dark:bg-bgDarkTwo rounded-lg w-full max-w-md h-[90vh] flex flex-col shadow-md overflow-hidden  "
                 onClick={(e) => e.stopPropagation()}
             >
                 <div className="flex items-center justify-between px-4 py-3 border-b border-gray3 dark:border-gray4">
-                    <h2 className="text-lg font-semibold text-black dark:text-light">
+                    <h2 className="text-lg font-semibold text-black dark:text-light dark:text-gray-300">
                         #{ticket.id} - Chat
                     </h2>
                     <button
                         onClick={onClose}
-                        className="text-gray4 hover:text-black dark:hover:text-light focus:outline-none focus:ring-2 focus:ring-blue"
+                        className="text-gray4 hover:text-black dark:hover:text-light focus:outline-none focus:ring-2 focus:ring-blue dark:text-white"
                         aria-label="Modalni yopish"
                     >
                         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -224,7 +233,7 @@ const ChatModal: React.FC<ChatModalProps> = ({ ticket, onClose, currentUserId, t
                         </div>
                     )}
                     {comments.length === 0 && !loading && (
-                        <p className="text-center text-gray4 dark:text-gray4 text-sm">Izohlar yo‘q</p>
+                        <p className="text-center text-gray4 dark:text-gray4 text-sm dark:text-gray-300">Izohlar yo‘q</p>
                     )}
                     {comments.map((comment) => {
                         const isMe = comment.user_id === currentUserId;
@@ -232,8 +241,8 @@ const ChatModal: React.FC<ChatModalProps> = ({ ticket, onClose, currentUserId, t
                             <div key={comment.id} className={`flex ${isMe ? "justify-end" : "justify-start"}`}>
                                 <div
                                     className={`max-w-[80%] px-3 py-2 rounded-lg border border-gray3 dark:border-gray4 ${isMe
-                                            ? "bg-gray2 text-black dark:bg-dark2 dark:text-light"
-                                            : "bg-gray1 dark:bg-dark1 text-black dark:text-light"
+                                            ? " bg-teal-500  text-white dark:bg-gray-300 dark:text-black"
+                                            : " bg-teal-500  text-white dark:bg-gray-300 dark:text-black"
                                         }`}
                                 >
                                     <div className="text-xs font-medium text-gray4 dark:text-gray4 mb-1">
@@ -309,7 +318,7 @@ const ChatModal: React.FC<ChatModalProps> = ({ ticket, onClose, currentUserId, t
                             htmlFor="file-upload"
                             className="flex items-center gap-1 px-3 py-3 bg-gray2 dark:bg-dark2 text-black dark:text-light rounded-lg cursor-pointer hover:bg-gray1 dark:hover:bg-dark1 focus:outline-none focus:ring-2 focus:ring-blue"
                         >
-                            <Paperclip size={18} />
+                            <Paperclip size={18} color={`${theme === 'light' ? 'black' : 'white'}`} />
                         </label>
                         <input
                             id="file-upload"
@@ -347,7 +356,7 @@ const ChatModal: React.FC<ChatModalProps> = ({ ticket, onClose, currentUserId, t
                             className="bg-blue hover:bg-blue/80 disabled:bg-blue/50 text-light px-3 py-1.5 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue"
                             aria-label={editingCommentId ? "Tahrirni yuborish" : "Izoh yuborish"}
                         >
-                            <Send size={16} />
+                            <Send size={16} color={`${theme === 'light' ? 'black' : 'white'}`} />
                         </button>
                     </div>
                 </form>

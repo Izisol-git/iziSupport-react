@@ -83,14 +83,14 @@ const CategoryModal: React.FC<ModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className='fixed inset-0 bg-black/50 z-40'
+    <div className='fixed inset-0 bg-black/40 z-40'
     onClick={onClose}
     >
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm px-4">
-        <div className="bg-white text-black rounded-[12px] p-6 w-full max-w-[90%] sm:max-w-[400px] shadow-lg transition-colors">
-          <h2 className="text-lg sm:text-xl font-semibold mb-4">{title}</h2>
+      <div className="fixed inset-0 z-50 flex items-center justify-center   backdrop-blur-sm px-4">
+        <div className="bg-white text-black rounded-[12px] p-6 w-full max-w-[90%] sm:max-w-[400px] shadow-lg transition-colors dark:bg-bgDarkTwo">
+          <h2 className="text-lg sm:text-xl font-semibold mb-4 dark:text-gray-300">{title}</h2>
           {description && (
-            <p className="mb-4 sm:mb-6 text-gray-600 text-sm sm:text-base">{description}</p>
+            <p className="mb-4 sm:mb-6 text-gray-600 text-sm sm:text-base dark:text-gray-300">{description}</p>
           )}
           <div className="flex justify-end gap-3 sm:gap-4">
             <button

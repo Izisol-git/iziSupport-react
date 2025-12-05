@@ -25,8 +25,8 @@ const CommentModal: React.FC<MessageModalProps> = ({ onClose, onSubmit, requires
     };
 
     return (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-            <div className="bg-light dark:bg-dark2 p-6 rounded-xl shadow-lg w-full max-w-md">
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+            <div className="bg-white dark:bg-dark2 p-6 rounded-xl shadow-lg w-full max-w-md dark:bg-bgDarkTwo">
                 <div className="flex justify-between items-center mb-4">
                     <h2 className="text-lg font-bold text-black dark:text-white">Provide Details</h2>
                     <button onClick={onClose} className="text-gray-500 dark:text-gray-400 focus:outline-none">
@@ -40,7 +40,7 @@ const CommentModal: React.FC<MessageModalProps> = ({ onClose, onSubmit, requires
                         <textarea
                             value={response}
                             onChange={(e) => setResponse(e.target.value)}
-                            className="w-full p-2 rounded-lg bg-gray1 dark:bg-dark1 text-black dark:text-white focus:outline-none focus:ring-2 focus:ring-blue"
+                            className="w-full p-2 rounded-lg border-2 bg-gray1 dark:bg-dark1 text-black dark:text-white focus:outline-none focus:ring-2 focus:ring-blue"
                             rows={4}
                             placeholder="Enter your response..."
                         />
@@ -50,9 +50,9 @@ const CommentModal: React.FC<MessageModalProps> = ({ onClose, onSubmit, requires
                 {requiresFile && (
                     <div className="mb-4">
                         <label className="block text-sm text-gray-600 dark:text-gray-400 mb-2">Upload File</label>
-                        <label className="flex items-center gap-2 p-2 bg-gray1 dark:bg-dark1 rounded-lg cursor-pointer">
+                        <label className="flex items-center gap-2 p-2 bg-gray1 dark:bg-dark1 rounded-lg cursor-pointer border-2">
                             <Upload size={18} className="text-gray-500 dark:text-gray-400" />
-                            <span className="text-gray-600 dark:text-gray-400">
+                            <span className="text-gray-600 dark:text-gray-400 ">
                                 {file ? file.name : 'Choose a file'}
                             </span>
                             <input
@@ -73,7 +73,7 @@ const CommentModal: React.FC<MessageModalProps> = ({ onClose, onSubmit, requires
                     </button>
                     <button
                         onClick={handleSubmit}
-                        className="px-4 py-2 bg-indigo-700 text-white rounded-lg focus:outline-none hover:bg-blue-600"
+                        className="px-4 py-2 bg-indigo-700 text-white rounded-lg focus:outline-none hover:bg-whatsapp-green"
                     >
                         Submit
                     </button>

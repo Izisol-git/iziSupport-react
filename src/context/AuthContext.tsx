@@ -7,10 +7,94 @@ import {
 } from 'react';
 
 interface User {
-    id: string;
+    id: number;
+    department_id: number;
+    name: string;
     email: string;
+    email_verified_at: string | null;
+    role: string;
+    telegram: string;
+    phone: string;
+    created_at: string;
+    updated_at: string;
+}
+
+
+export interface UserNotifications {
+    id: number;
     name: string;
 }
+
+export interface TaskCount {
+    task_id: string;
+    count: number;
+}
+
+export interface TeamUnread {
+    team_id: string;
+    count: number;
+    tasks: TaskCount[];
+}
+
+export interface UnreadCount {
+    discussion: {
+        total: number;
+        teams: TeamUnread[];
+    };
+    ticket: number;
+    task: number;
+    conversations: ConversationsBlock;
+}
+
+export interface ConversationItem {
+    conversation_id: number;
+    count: number;
+}
+
+export interface ConversationsBlock {
+    conversations: ConversationItem[]; // array of conversation objects
+    total: number;                     // total unread count (masalan)
+}
+
+// export interface Conversations {
+//     conversations: ConversationsBlock;
+// }
+
+
+export interface NotificationData {
+    id: string;
+    type: string; // masalan: "App\\Notifications\\DiscussionMessageNotification"
+    description: string;
+    message: string;
+    text: string;
+    created_at: string; // yoki Date
+    discussion_id?: number;
+    task_id?: number;
+    team_id?: number;
+    user: UserNotifications;
+    unread_count: UnreadCount;
+}
+
+
+export interface MessageStatsResponse {
+    message: MessageStats;
+}
+
+export interface MessageStats {
+    total: number;
+    conversations: MessageConversationStat[];
+}
+
+export interface MessageConversationStat {
+    conversation_id: number;
+    count: number;
+}
+
+
+
+
+
+
 
 interface AuthContextType {
     user: User | null;
@@ -20,9 +104,12 @@ interface AuthContextType {
     isAuthenticated: boolean;
     loading: boolean;
     id?: number | null;
+    discussion: NotificationData;
+    setDiscussion: (discussion: (prev: any) => any) => void;
+    // chatUnreadCount: MessageStatsResponse;
+    // setChatUnreadCount: (discussion: MessageStatsResponse) => void;
+
 }
-
-
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 export const AuthProvider = ({children}: { children: ReactNode }) => {
@@ -30,18 +117,41 @@ export const AuthProvider = ({children}: { children: ReactNode }) => {
     const [token, setToken] = useState<string | null>(null);
     const [loading, setLoading] = useState<boolean>(true);
     const [id, setId] = useState<number | null>(null);
+    const [discussion, setDiscussion] = useState<NotificationData>({
+        id: "",
+        type: "",
+        description: "",
+        message: "",
+        text: "",
+        created_at: "",
+        discussion_id: 0,
+        task_id: 0,
+        team_id: 0,
+        user: { id: 0, name: "" },
+        unread_count: {
+            discussion: {
+                total: 0,
+                teams: [],
+            },
+            conversations: {
+                total: 0,
+                conversations: [],
+            },
+            ticket: 0,
+            task: 0,
+        },
+    });
 
 
 
     useEffect(() => {
         const storedToken = localStorage.getItem('token');
         const storedUser = localStorage.getItem('user');
-
         if (storedToken && storedUser) {
             setToken(storedToken);
             setUser(JSON.parse(storedUser));
+            // console.log(storedUser)
         }
-
         setLoading(false);
     }, []);
 
@@ -51,6 +161,7 @@ export const AuthProvider = ({children}: { children: ReactNode }) => {
         setToken(newToken);
         setUser(newUser);
         setId(Number(newUser.id))
+        console.log(newUser)
     };
 
     const logout = async () => {
@@ -67,6 +178,10 @@ export const AuthProvider = ({children}: { children: ReactNode }) => {
             if (!response.ok) {
                 throw new Error('Logout failed');
             }
+            const theme = localStorage.getItem('theme')
+            localStorage.clear();
+            localStorage.setItem('theme', theme || '');
+
         } catch (error) {
             console.error('Logout error:', error);
         } finally {
@@ -87,6 +202,10 @@ export const AuthProvider = ({children}: { children: ReactNode }) => {
                 isAuthenticated: !!token,
                 loading,
                 id,
+                discussion,
+                setDiscussion,
+                // chatUnreadCount,
+                // setChatUnreadCount,
             }}
         >
             {children}

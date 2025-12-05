@@ -8,7 +8,6 @@ import {FaSpinner} from "react-icons/fa";
 interface Category {
     id: number;
     name: string;
-    role_id: number;
     created_at: string;
     updated_at: string;
 }
@@ -29,7 +28,6 @@ interface CategoryFormModalProps {
 
 const schema = z.object({
     name: z.string().min(1, 'Kategoriya nomi talab qilinadi'),
-    role_id: z.string().min(1, 'Rol talab qilinadi'),
 });
 
 const CategoryFormModal: React.FC<CategoryFormModalProps> = ({
@@ -98,8 +96,7 @@ const CategoryFormModal: React.FC<CategoryFormModalProps> = ({
     const formik = useFormik({
         enableReinitialize: true,
         initialValues: {
-            name: category?.name || '',
-            role_id: category?.role_id?.toString() || '',
+            name: category?.name || ''
         },
         validate: (values) => {
             const result = schema.safeParse(values);
@@ -120,7 +117,6 @@ const CategoryFormModal: React.FC<CategoryFormModalProps> = ({
             try {
                 const payload = {
                     name: values.name,
-                    role_id: parseInt(values.role_id),
                 };
 
                 let res: Response;
@@ -172,12 +168,12 @@ const CategoryFormModal: React.FC<CategoryFormModalProps> = ({
     if (!isOpen) return null;
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm px-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm px-4">
             <div
                 ref={modalRef}
-                className="bg-white text-black p-4 sm:p-6 rounded-[12px] w-full max-w-[90%] sm:max-w-[420px] shadow-xl"
+                className="bg-white text-black p-4 sm:p-6 rounded-[12px] w-full max-w-[90%] sm:max-w-[420px] shadow-xl dark:bg-bgDarkTwo"
             >
-                <h2 className="text-base sm:text-lg font-semibold mb-3 sm:mb-4 text-center">
+                <h2 className="text-base sm:text-lg font-semibold mb-3 sm:mb-4 dark:text-gray-300">
                     {isUpdate ? 'Kategoriyani tahrirlash' : 'Yangi kategoriya yaratish'}
                 </h2>
 
@@ -188,30 +184,30 @@ const CategoryFormModal: React.FC<CategoryFormModalProps> = ({
                             value={formik.values.name}
                             onChange={formik.handleChange}
                             placeholder="Kategoriya nomi"
-                            className="w-full px-3 py-1.5 sm:px-4 sm:py-2 rounded-md bg-gray-100 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#4f45b6] placeholder:text-gray-500 text-sm sm:text-base"
+                            className="w-full px-3 py-1.5 sm:px-4 sm:py-2 rounded-md bg-gray-100 border border-gray-300 dark:border-[#B7B7B7] dark:bg-[#B7B7B7] dark:placeholder-gray-700  focus:outline-none focus:ring-2 focus:ring-[#4f45b6] placeholder:text-gray-500 text-sm sm:text-base"
                         />
                         {formik.errors.name && (
                             <p className="text-red-500 text-xs mt-1">{formik.errors.name}</p>
                         )}
                     </div>
-                    <div>
-                        <select
-                            name="role_id"
-                            value={formik.values.role_id}
-                            onChange={formik.handleChange}
-                            className="w-full px-3 py-1.5 sm:px-4 sm:py-2 rounded-md bg-gray-100 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#4f45b6] text-sm sm:text-base"
-                        >
-                            <option value="">Rolni tanlang</option>
-                            {roles.map((role) => (
-                                <option key={role.id} value={role.id}>
-                                    {role.name}
-                                </option>
-                            ))}
-                        </select>
-                        {formik.errors.role_id && (
-                            <p className="text-red-500 text-xs mt-1">{formik.errors.role_id}</p>
-                        )}
-                    </div>
+                    {/*<div>*/}
+                    {/*    <select*/}
+                    {/*        name="role_id"*/}
+                    {/*        value={formik.values.role_id}*/}
+                    {/*        onChange={formik.handleChange}*/}
+                    {/*        className="w-full px-3 py-1.5 sm:px-4 sm:py-2 rounded-md bg-gray-100 border border-gray-300 dark:border-[#B7B7B7] dark:bg-[#B7B7B7] dark:placeholder-gray-700 focus:outline-none focus:ring-2 focus:ring-[#4f45b6] text-sm sm:text-base"*/}
+                    {/*    >*/}
+                    {/*        <option value="">Rolni tanlang</option>*/}
+                    {/*        {roles.map((role) => (*/}
+                    {/*            <option key={role.id} value={role.id}>*/}
+                    {/*                {role.name}*/}
+                    {/*            </option>*/}
+                    {/*        ))}*/}
+                    {/*    </select>*/}
+                    {/*    {formik.errors.role_id && (*/}
+                    {/*        <p className="text-red-500 text-xs mt-1">{formik.errors.role_id}</p>*/}
+                    {/*    )}*/}
+                    {/*</div>*/}
                 </form>
 
                 <div className="flex justify-end gap-2 sm:gap-3 mt-3 sm:mt-4">

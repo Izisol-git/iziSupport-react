@@ -33,27 +33,28 @@ const TicketColumn: React.FC<TicketColumnProps> = ({
   onChatOpen,
   onImageClick,
 }) => {
+
   return (
     <section
       key={status}
       onDragOver={onDragOver}
       onDrop={() => onDrop(status)}
-      className="flex-1 min-w-[300px] bg-white rounded-lg shadow-sm border border-gray-200 p-4 flex flex-col"
+      className={`flex-1 min-w-[300px] bg-white  border-r-2 border-t-2 border-b-2  first:border-l-2 p-2 flex flex-col  dark:bg-bgDarkTwo dark:border-none`}
     >
       <div className="flex items-center justify-between mb-4">
-        <h2 className="text-xl font-semibold text-gray-900 flex items-center gap-2">
+        <h2 className="text-xl font-semibold text-gray-900 flex items-center gap-2 dark:text-gray-300">
           {title}
-          <span className="text-sm font-medium text-gray-600">({tickets.length})</span>
+          <span className="text-sm font-medium text-gray-600 dark:text-gray-300">({tickets?.length})</span>
         </h2>
         {updatingStatus === status && (
           <span className="text-sm font-medium text-purple-600">Yangilanmoqda...</span>
         )}
       </div>
-      {tickets.length === 0 && (
+      {tickets?.length === 0 && (
         <p className="text-center text-gray-400 py-6 text-sm">Bu bo‘limda chipta yo‘q</p>
       )}
-      <div className="space-y-3 flex-grow overflow-y-auto">
-        {tickets.map((ticket) => (
+      <div className="space-y-3 flex-grow overflow-y-auto scrollbar-hide h-screen w1500:h-auto ">
+        {tickets?.map((ticket) => (
           <TicketCard
             key={ticket.id}
             ticket={ticket}

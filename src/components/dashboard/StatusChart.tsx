@@ -1,6 +1,7 @@
-import { useEffect, useRef } from 'react';
+import {useEffect, useRef, useState} from 'react';
 import { Chart as ChartJS } from 'chart.js';
 import type { TicketStats } from '@/interface';
+import {useTheme} from "@/context/ThemeContext.tsx";
 
 interface StatusChartProps {
   stats: TicketStats;
@@ -9,11 +10,25 @@ interface StatusChartProps {
 const StatusChart: React.FC<StatusChartProps> = ({ stats }) => {
   const chartRef = useRef<ChartJS | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const [isDarkMode, setIsDarkMode] = useState<'light' | 'dark'>('light');
+  const {theme} = useTheme();
 
   useEffect(() => {
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'dark' || savedTheme === 'light') {
+      setIsDarkMode(savedTheme);
+    }
+  }, [isDarkMode]); // <-- bu yerga dependency qo‘ymaslik kerak!
+
+  useEffect(() => {
+    // const isDarkMode = document.documentElement.classList.contains("dark");
+
+     // dark mode → text-gray-200 , light → text-gray-800
+
     if (chartRef.current) {
       chartRef.current.destroy();
     }
+
 
     if (canvasRef.current) {
       chartRef.current = new ChartJS(canvasRef.current, {
@@ -35,24 +50,29 @@ const StatusChart: React.FC<StatusChartProps> = ({ stats }) => {
           plugins: {
             legend: {
               position: 'bottom',
-              labels: { color: '#1f2937', font: { size: 12 } },
+              labels: {
+                color: theme === 'light' ? '#1f2937' : '#fff',
+                font: { size: 12 }
+              },
             },
           },
         },
       });
     }
 
+
+
     return () => {
       if (chartRef.current) {
         chartRef.current.destroy();
       }
     };
-  }, [stats]);
+  }, [stats , theme]);
 
   return (
-    <div className="h-64">
-      <canvas ref={canvasRef} id="status-chart" />
-    </div>
+      <div className="h-64">
+        <canvas ref={canvasRef} id="status-chart" />
+      </div>
   );
 };
 

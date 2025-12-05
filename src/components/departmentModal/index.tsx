@@ -143,8 +143,8 @@ const DepartmentModal: React.FC<DepartmentModalProps> = ({
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm px-4">
-            <div className="bg-white dark:bg-dark2 text-black dark:text-white p-8 rounded-[16px] w-full max-w-[420px] shadow-xl">
-                <h2 className="text-xl font-semibold mb-6 text-center">
+            <div className="bg-white dark:bg-dark2 text-black dark:text-white p-8 rounded-[16px] w-full max-w-[420px] shadow-xl dark:bg-bgDarkTwo">
+                <h2 className="text-xl font-semibold mb-6  ">
                     {isDelete
                         ? 'Bo‘limni o‘chirish'
                         : isUpdate
@@ -153,7 +153,7 @@ const DepartmentModal: React.FC<DepartmentModalProps> = ({
                 </h2>
 
                 {isDelete ? (
-                    <p className="text-center text-lg mb-6">
+                    <p className="  text-lg mb-6">
                         <strong>{department?.name}</strong> bo‘limini o‘chirishni xohlaysizmi?
                     </p>
                 ) : (
@@ -163,7 +163,7 @@ const DepartmentModal: React.FC<DepartmentModalProps> = ({
                             value={formik.values.name}
                             onChange={formik.handleChange}
                             placeholder="Bo‘lim nomi"
-                            className="w-full px-4 py-2 rounded-md bg-gray-100 dark:bg-dark1 border border-gray-300 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-[#4f45b6] placeholder:text-gray-500 dark:placeholder:text-gray-400"
+                            className="w-full px-4 py-2 rounded-md bg-gray-100   border border-gray-300 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-[#4f45b6]     dark:bg-[#B7B7B7] dark:text-gray-700 dark:placeholder-gray-700 "
                         />
                         {formik.errors.name && (
                             <p className="text-red text-sm">{formik.errors.name}</p>

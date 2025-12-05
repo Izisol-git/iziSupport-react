@@ -1,4 +1,4 @@
-import React, { useEffect, useCallback } from 'react';
+import React, {useCallback} from 'react';
 import { useChat } from '../../context/chatContext';
 import type { Conversation } from '@/interface';
 import { ConversationItem } from './ConversationItem';
@@ -7,19 +7,30 @@ export const ConversationsList: React.FC = () => {
   const { state, selectConversation, loadMessages, markAsRead } = useChat();
   const { conversations, currentConversation, loading } = state;
 
+  console.log(loading);
+
+
   // ✅ useCallback bilan wrap qiling
-  const handleConversationSelect = useCallback((conversation: Conversation) => {
+  const handleConversationSelect = useCallback( async  (conversation: Conversation) => {
     selectConversation(conversation);
-    markAsRead(conversation.id);
-    loadMessages(conversation.id);
-  }, [selectConversation, markAsRead, loadMessages]);
+    await markAsRead(conversation.id);
+    await loadMessages(conversation.id);
+    console.log(conversation);
+    console.log(currentConversation);
+    localStorage.setItem('conversationId', String(conversation.id));
+  }, []);
 
   // ✅ To'g'ri dependency array
-  useEffect(() => {
-    if (currentConversation?.id) {
-      loadMessages(currentConversation.id);
-    }
-  }, [currentConversation?.id, loadMessages]);
+  // const currentId = currentConversation?.id;
+  // useEffect(() => {
+  //   if (currentId) {
+  //     loadMessages(currentId);
+  //   }
+  // }, [currentId]);
+
+  // useEffect(() => {
+  //   loadConversations('')
+  // }, []);
 
   if (loading && conversations.length === 0) {
     return (
@@ -37,8 +48,9 @@ export const ConversationsList: React.FC = () => {
     );
   }
 
+
   return (
-    <div className="flex-1 overflow-y-auto bg-white">
+    <div className="flex-1 overflow-y-auto bg-white dark:bg-bgDarkTwo">
       {conversations.length === 0 ? (
         <div className="flex flex-col items-center justify-center h-full text-gray-500">
           <div className="text-4xl mb-4">💬</div>
@@ -47,9 +59,9 @@ export const ConversationsList: React.FC = () => {
         </div>
       ) : (
         <div className="divide-y divide-gray-200">
-          {conversations.map(conversation => (
+          {conversations.map((conversation ,index) => (
             <ConversationItem
-              key={conversation.id}
+              key={conversation.id + '_' + index }
               conversation={conversation}
               isActive={currentConversation?.id === conversation.id}
               onSelect={() => handleConversationSelect(conversation)}

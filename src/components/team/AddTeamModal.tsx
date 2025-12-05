@@ -93,14 +93,14 @@ const AddTeamModal: React.FC<AddTeamModalProps> = ({ onClose, onTeamCreated, tok
       onClick={onClose}
     >
       <div
-        className="bg-white rounded-lg w-full max-w-md shadow-md p-6 max-h-[80vh] overflow-y-auto"
+        className="bg-white rounded-lg w-full max-w-md shadow-md p-6 max-h-[80vh] overflow-y-auto dark:bg-bgDarkTwo"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex justify-between items-center mb-4">
-          <h2 className="text-xl font-semibold text-gray-900">Create New Team</h2>
+          <h2 className="text-xl font-semibold text-gray-900 dark:text-gray-300 ">Create New Team</h2>
           <button
             onClick={onClose}
-            className="text-gray-600 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue rounded p-1"
+            className="text-gray-600 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue rounded p-1 dark:text-gray-300"
             aria-label="Close modal"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -110,7 +110,7 @@ const AddTeamModal: React.FC<AddTeamModalProps> = ({ onClose, onTeamCreated, tok
         </div>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label htmlFor="name" className="block text-sm font-medium text-gray-700">
+            <label htmlFor="name" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
               Team Name
             </label>
             <input
@@ -118,13 +118,13 @@ const AddTeamModal: React.FC<AddTeamModalProps> = ({ onClose, onTeamCreated, tok
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="mt-1 p-2 w-full border rounded bg-white text-gray-900 border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue"
+              className="mt-1 p-2 w-full border rounded bg-white text-gray-900 border-gray-200 dark:bg-[#B7B7B7] dark:border-[#B7B7B7] dark:placeholder-gray-700 focus:outline-none focus:ring-2 focus:ring-blue"
               placeholder="Enter team name"
               disabled={loading}
             />
           </div>
           <div>
-            <label htmlFor="link" className="block text-sm font-medium text-gray-700">
+            <label htmlFor="link" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
               Team Link
             </label>
             <input
@@ -132,20 +132,20 @@ const AddTeamModal: React.FC<AddTeamModalProps> = ({ onClose, onTeamCreated, tok
               type="url"
               value={link}
               onChange={(e) => setLink(e.target.value)}
-              className="mt-1 p-2 w-full border rounded bg-white text-gray-900 border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue"
+              className="mt-1 p-2 w-full border rounded bg-white text-gray-900 border-gray-200 dark:bg-[#B7B7B7] dark:border-[#B7B7B7] dark:placeholder-gray-700 focus:outline-none focus:ring-2 focus:ring-blue"
               placeholder="Enter team link (e.g., https://t.me/supportgroup)"
               disabled={loading}
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Select Users</label>
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Select Users</label>
             <div className="relative">
               <Search className="w-4 h-4 absolute left-3 top-3 text-gray-400" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="mb-2 p-2 pl-10 w-full border rounded bg-white text-gray-900 border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue"
+                className="mb-2 p-2 pl-10 w-full border rounded bg-white text-gray-900 border-gray-200 dark:bg-[#B7B7B7] dark:border-[#B7B7B7] dark:placeholder-gray-700 focus:outline-none focus:ring-2 focus:ring-blue"
                 placeholder="Search users..."
                 disabled={loading || fetchingUsers}
               />
@@ -159,7 +159,7 @@ const AddTeamModal: React.FC<AddTeamModalProps> = ({ onClose, onTeamCreated, tok
             ) : (
               <div className="max-h-40 overflow-y-auto border border-gray-200 rounded">
                 {filteredUsers.map((user) => (
-                  <div key={user.id} className="flex items-center p-2 hover:bg-gray-100">
+                  <div key={user.id} className="flex items-center p-2 hover:bg-gray-100 dark:hover:bg-gray-700">
                     <input
                       type="checkbox"
                       id={`user-${user.id}`}
@@ -168,7 +168,7 @@ const AddTeamModal: React.FC<AddTeamModalProps> = ({ onClose, onTeamCreated, tok
                       className="h-4 w-4 text-blue focus:ring-blue border-gray-300 rounded"
                       disabled={loading}
                     />
-                    <label htmlFor={`user-${user.id}`} className="ml-2 text-sm text-gray-900">
+                    <label htmlFor={`user-${user.id}`} className="ml-2 text-sm text-gray-900 dark:text-gray-300">
                       {user.name} ({user.role})
                     </label>
                   </div>
@@ -187,7 +187,7 @@ const AddTeamModal: React.FC<AddTeamModalProps> = ({ onClose, onTeamCreated, tok
             </button>
             <button
               type="submit"
-              className="px-4 py-2 text-sm font-medium bg-blue text-white rounded hover:bg-blue focus:outline-none focus:ring-2 focus:ring-blue disabled:bg-blue"
+              className="px-4 py-2 text-sm font-medium bg-teal-500 text-white rounded hover:bg-teal-600 focus:outline-none focus:ring-2 focus:ring-blue disabled:bg-blue"
               disabled={loading}
             >
               {loading ? "Creating..." : "Create Team"}

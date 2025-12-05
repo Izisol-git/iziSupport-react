@@ -9,7 +9,7 @@ interface PaginationProps {
 const Pagination: React.FC<PaginationProps> = ({ usersData, handlePageChange }) => {
   return (
     <div className="flex flex-col sm:flex-row items-center justify-between px-4 py-4 border-t border-gray-200 gap-4">
-      <div className="text-sm text-gray-600">
+      <div className="text-sm text-gray-600 dark:text-gray-300">
         Total users: {usersData.total} | Showing {usersData.from || 0} to {usersData.to || 0}
       </div>
       <div className="flex items-center gap-2 flex-wrap justify-center">

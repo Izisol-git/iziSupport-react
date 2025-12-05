@@ -33,7 +33,7 @@ import {toast} from 'react-toastify';
 // }
 
 const TicketDashboard: React.FC = () => {
-    const {token, logout} = useAuth();
+    const {token, logout , user} = useAuth();
     const [ticketStats, setTicketStats] = useState<TicketStats | null>(null);
     const [weeklyStats, setWeeklyStats] = useState<WeeklyTicketStats | null>(null);
     const [filteredStats, setFilteredStats] = useState<FilteredStats | null>(null);
@@ -48,9 +48,14 @@ const TicketDashboard: React.FC = () => {
     const navigate = useNavigate();
     const fromDate = dateRange ? dateRange[0].toISOString().split('T')[0] : '';
     const toDate = dateRange && dateRange[1] ? dateRange[1].toISOString().split('T')[0] : fromDate;
+    const isLight:string = localStorage.getItem('theme') || 'light';
+
+
+
+
 
     const fetchData = async <T, >(url: string, setter: (data: T) => void): Promise<void> => {
-        if (!token) return;
+        if (!token || user?.role !== 'superadmin') return;
         setLoading(true);
         try {
             const response = await fetch(url, {
@@ -142,86 +147,116 @@ const TicketDashboard: React.FC = () => {
         ];
         //@ts-ignore
         endpoints.forEach(({url, setter}) => fetchData(url, setter));
-    }, [token , toDate , fromDate]);
+    }, [token , toDate , fromDate , isLight]);
 
     return (
         <div className="  min-h-screen">
             <div className=" mx-auto space-y-6">
-                <h2 className="text-2xl font-semibold text-gray-900">Dashboard</h2>
+                <h2 className="text-2xl font-semibold text-gray-900 dark:text-gray-300">Dashboard</h2>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                    {loading && (
-                        <div className="col-span-1 md:col-span-2 lg:col-span-4">
-                            <p className="text-sm text-gray-600">Yuklanmoqda...</p>
+                {
+                    user?.role === 'superadmin' ? (
+                        <div className="grid grid-cols-1 md:grid-cols-2 w1500:grid-cols-4 gap-4">
+                            {loading && (
+                                <div className="col-span-1 md:col-span-2 lg:col-span-4">
+                                    <p className="text-sm text-gray-600">Yuklanmoqda...</p>
+                                </div>
+                            )}
+                            {ticketStats && (
+                                <div className="bg-white rounded-xl p-6 shadow-sm dark:bg-bgDarkTwo">
+                                    <h3 className="text-lg font-semibold text-gray-900 mb-4 dark:text-gray-300">Ticket Holati</h3>
+                                    <StatusChart  stats={ticketStats}/>
+                                </div>
+                            )}
+                            {weeklyStats && (
+                                <div className="bg-white rounded-xl p-6 shadow-sm dark:bg-bgDarkTwo">
+                                    <h3 className="text-lg font-semibold text-gray-900 mb-4 dark:text-gray-300">Haftalik Statistikalar</h3>
+                                    <WeeklyStatsChart    stats={weeklyStats}/>
+                                </div>
+                            )}
+                            {categoryStats.length > 0 && (
+                                <div className="bg-white rounded-xl p-6 shadow-sm dark:bg-bgDarkTwo">
+                                    <h3 className="text-lg font-semibold text-gray-900 mb-4 dark:text-gray-300">Kategoriya bo'yicha
+                                        taqsimot</h3>
+                                    <CategoryChart stats={categoryStats}/>
+                                </div>
+                            )}
+                            {topUsers.length > 0 && (
+                                <div className="bg-white rounded-xl p-6 shadow-sm dark:bg-bgDarkTwo">
+                                    <h3 className="text-lg font-semibold text-gray-900 mb-4 dark:text-gray-300">Eng muammoli
+                                        foydalanuvchilar</h3>
+                                    <TopUsersTable users={topUsers}/>
+                                </div>
+                            )}
                         </div>
-                    )}
-                    {ticketStats && (
-                        <div className="bg-white rounded-xl p-6 shadow-sm">
-                            <h3 className="text-lg font-semibold text-gray-900 mb-4">Ticket Holati</h3>
-                            <StatusChart stats={ticketStats}/>
-                        </div>
-                    )}
-                    {weeklyStats && (
-                        <div className="bg-white rounded-xl p-6 shadow-sm">
-                            <h3 className="text-lg font-semibold text-gray-900 mb-4">Haftalik Statistikalar</h3>
-                            <WeeklyStatsChart stats={weeklyStats}/>
-                        </div>
-                    )}
-                    {categoryStats.length > 0 && (
-                        <div className="bg-white rounded-xl p-6 shadow-sm">
-                            <h3 className="text-lg font-semibold text-gray-900 mb-4">Kategoriya bo'yicha taqsimot</h3>
-                            <CategoryChart stats={categoryStats}/>
-                        </div>
-                    )}
-                    {topUsers.length > 0 && (
-                        <div className="bg-white rounded-xl p-6 shadow-sm">
-                            <h3 className="text-lg font-semibold text-gray-900 mb-4">Eng muammoli foydalanuvchilar</h3>
-                            <TopUsersTable users={topUsers}/>
-                        </div>
-                    )}
-                </div>
+                    )
+                        :
+                        null
+                }
                 <div
-                    className="bg-white rounded-xl p-6 shadow-sm flex flex-col md:flex-row md:items-center md:justify-between">
-                    <div>
+                    className={"bg-white rounded-xl p-6 shadow-sm grid grid-cols-1 md:grid-cols-2 w1500:grid-cols-3 gap-4  dark:bg-bgDarkTwo"}>
+                    {
+                        user?.role === 'superadmin' ? (
+                                <>
+                                    <div className="dark:bg-bgDarkTwo p-3 rounded-xl">
+                                        <h3 className="text-lg font-semibold text-gray-900 mb-4 dark:text-gray-300">
+                                            Sana bo'yicha filtr
+                                        </h3>
 
-                        <h3 className="text-lg font-semibold text-gray-900 mb-4">Sana bo'yicha filtr</h3>
-                        <Calendar
-                            selectRange={true}
-                            onChange={(value) => setDateRange(value as [Date, Date])}
-                            value={dateRange}
-                            className="rounded-xl border p-2"
-                            maxDate={new Date()}
-                            minDate={new Date('2025-09-01')}
-                        />
-                        {dateRange && (
-                            <p className="text-sm text-gray-600 mt-2">
-                                Tanlangan oraliq: <b>{fromDate}</b> - <b>{toDate}</b>
-                            </p>
-                        )}
-                    </div>
-                    {loading && (
-                        <div className="col-span-1 md:col-span-2 lg:col-span-4">
-                            <p className="text-sm text-gray-600">Yuklanmoqda...</p>
-                        </div>
-                    )}
-                    {filteredStats && filteredStats.total > 0 ? (
-                        <div className="bg-white rounded-xl p-6 shadow-sm">
-                            <h3 className="text-lg font-semibold text-gray-900 mb-4">Filtrlangan Statistikalar</h3>
-                            <FilteredStatsChart stats={filteredStats}/>
-                        </div>
-                    ) : (
-                        !loading && (
-                            <div className="bg-white rounded-xl p-6 shadow-sm">
-                                <p className="text-sm text-gray-600">Filtrlangan ma'lumotlar mavjud emas</p>
-                            </div>
-                        )
-                    )}
-                    {filteredStats && filteredStats.by_category.length > 0 && (
-                        <div className="bg-white rounded-xl p-6 shadow-sm">
-                            <h3 className="text-lg font-semibold text-gray-900 mb-4">Filtrlangan Kategoriyalar</h3>
-                            <FilteredCategoryChart stats={filteredStats.by_category}/>
-                        </div>
-                    )}
+                                        <Calendar
+
+                                            selectRange={true}
+                                            onChange={(value) => setDateRange(value as [Date, Date])}
+                                            value={dateRange}
+                                            className="calendar-custom rounded-xl border p-2 dark:border-gray-600  "
+                                            maxDate={new Date()}
+                                            minDate={new Date('2025-09-01')}
+
+                                        />
+
+                                        {dateRange && (
+                                            <p className="text-sm text-gray-600 mt-2 dark:text-gray-300">
+                                                Tanlangan oraliq: <b>{fromDate}</b> - <b>{toDate}</b>
+                                            </p>
+                                        )}
+                                    </div>
+
+                                       <div className={''}>
+                                           {loading && (
+                                               <div className="col-span-1 md:col-span-2 lg:col-span-4">
+                                                   <p className="text-sm text-gray-600">Yuklanmoqda...</p>
+                                               </div>
+                                           )}
+                                           {filteredStats && filteredStats.total > 0 ? (
+                                               <div className="bg-white rounded-xl p-6 shadow-sm dark:bg-bgDarkTwo border">
+                                                   <h3 className="text-lg font-semibold text-gray-900 mb-4 dark:text-gray-300">Filtrlangan
+                                                       Statistikalar</h3>
+                                                   <FilteredStatsChart stats={filteredStats}/>
+                                               </div>
+                                           ) : (
+                                               !loading && (
+                                                   <div className="bg-white rounded-xl p-6 shadow-sm">
+                                                       <p className="text-sm text-gray-600">Filtrlangan ma'lumotlar mavjud emas</p>
+                                                   </div>
+                                               )
+                                           )}
+                                       </div>
+                                        <div>
+                                            {filteredStats && filteredStats.by_category.length > 0 && (
+                                                <div className="bg-white rounded-xl p-6 shadow-sm dark:bg-bgDarkTwo border">
+                                                    <h3 className="text-lg font-semibold text-gray-900 mb-4 dark:text-gray-300">Filtrlangan
+                                                        Kategoriyalar</h3>
+                                                    <FilteredCategoryChart stats={filteredStats.by_category}/>
+                                                </div>
+                                            )}
+                                        </div>
+                                </>
+                            )
+                            :
+                            (
+                                <div className="p-6   text-gray-400 text-center   w-full">Ma'lumotlar topilmadi</div>
+                            )
+                    }
                 </div>
 
 

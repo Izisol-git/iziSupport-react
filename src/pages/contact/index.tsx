@@ -37,7 +37,7 @@ const Contact: React.FC = () => {
   const [roleFilter, setRoleFilter] = useState('');
   const [debouncedSearch, setDebouncedSearch] = useState('');
   const [isInitialLoad, setIsInitialLoad] = useState(true);
-  const { token, logout } = useAuth();
+  const { token, logout , user } = useAuth();
   const [role, setRole] = useState<UserRole[]>([]);
 
   useEffect(() => {
@@ -55,7 +55,7 @@ const Contact: React.FC = () => {
   }, [debouncedSearch, roleFilter]);
 
   const fetchRoles = useCallback(async () => {
-    if (!token) return;
+    if (!token  ||  user?.role !== 'superadmin') return;
 
     try {
       const res = await axios.get(`${import.meta.env.VITE_API_URL}/roles`, {
@@ -85,7 +85,7 @@ const Contact: React.FC = () => {
   }, [token, logout]);
 
   const fetchContacts = useCallback(async (page: number = 1, searchQuery: string = '', roleQuery: string = '', isPagination: boolean = false) => {
-    if (!token) return;
+    if (!token ||  user?.role !== 'superadmin') return;
 
     if (isPagination) {
       setPaginationLoading(true);
@@ -227,9 +227,9 @@ const Contact: React.FC = () => {
   };
 
   return (
-    <section className="p-4 sm:p-6 rounded-lg border-gray-200 border bg-white min-h-screen text-black transition-colors">
+    <section className="p-4 sm:p-6 rounded-lg border-gray-200 border bg-white min-h-screen text-black transition-colors mt-4 lg:mt-0 dark:bg-bgDarkTwo">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4 sm:mb-6">
-        <h2 className="text-lg sm:text-xl font-semibold leading-10 mb-2 sm:mb-0">
+        <h2 className="text-lg sm:text-xl font-semibold leading-10 mb-2 sm:mb-0 dark:text-gray-300">
           Contact
           {totalItems > 0 && (
             <span className="text-sm font-normal text-gray-500 ml-2">
@@ -282,7 +282,7 @@ const Contact: React.FC = () => {
         </div>
       ) : contacts.length > 0 ? (
         <>
-          <div className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 transition-opacity duration-200 ${paginationLoading ? 'opacity-60' : 'opacity-100'}`}>
+          <div className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 w1500:grid-cols-4 gap-4 sm:gap-6 transition-opacity duration-200 ${paginationLoading ? 'opacity-60' : 'opacity-100'}`}>
             {contacts.map((c) => (
               <ContactCard
                 key={c.id}
@@ -306,7 +306,7 @@ const Contact: React.FC = () => {
           {lastPage > 1 && (
             <div className="mt-6 sm:mt-8">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                <div className="text-sm text-gray-600 text-center sm:text-left">
+                <div className="text-sm text-gray-600 text-center sm:text-left dark:text-gray-300">
                   Sahifa {currentPage} dan {lastPage} ({totalItems} ta natija)
                 </div>
 

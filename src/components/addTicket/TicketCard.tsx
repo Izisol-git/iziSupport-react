@@ -5,7 +5,6 @@ import {
   UserIcon,
   Tag,
   Building,
-  AlertCircle,
   FileText,
   MessageSquare,
   Trash2,
@@ -61,7 +60,7 @@ const TicketCard: React.FC<TicketCardProps> = ({
       onDragStart={() => ticket.status !== "canceled" && onDragStart(ticket)}
       className={`bg-white p-4 rounded-lg shadow-sm border border-gray-200 hover:bg-gray-50 transition-colors duration-200 ${
         ticket.status !== "canceled" ? "cursor-grab active:cursor-grabbing" : "cursor-default"
-      } focus:outline-none focus:ring-2 focus:ring-purple-600`}
+      } focus:outline-none focus:ring-2 focus:ring-purple-600 dark:bg-[#B7B7B7]`}
       role="button"
       tabIndex={0}
       aria-label={`Ticket ${ticket.id} - ${ticket.category?.name || "Unknown Category"}`}

@@ -24,7 +24,9 @@ export default function NotificationPage() {
       });
       if (!res.ok) throw new Error('Failed to fetch notifications');
       const data: NotificationsResponse = await res.json();
+
       setNotifications(data.data);
+      console.log(data.data);
       setCurrentPage(data.current_page);
       setTotalPages(data.last_page);
       setPaginationLinks(data.links);
@@ -61,11 +63,11 @@ export default function NotificationPage() {
   };
 
   useEffect(() => {
-    fetchNotifications(currentPage);
+    void fetchNotifications(currentPage);
     if (!token || !user) return;
 
-    const pusher = new Pusher('52ed9e8125a77df1e1b6', {
-      cluster: 'ap3',
+    const pusher = new Pusher(`${import.meta.env.VITE_PUSHER_APP_KEY}`, {
+      cluster: `${import.meta.env.VITE_PUSHER_APP_CLUSTER}`,
       forceTLS: true,
       authEndpoint: `${import.meta.env.VITE_API_URL}/broadcasting/auth`,
       auth: {
@@ -75,6 +77,8 @@ export default function NotificationPage() {
         },
       },
     });
+
+    console.log(pusher)
 
     const channel = pusher.subscribe(`private-App.Models.User.${user.id}`);
     channel.bind(
@@ -123,8 +127,8 @@ export default function NotificationPage() {
   };
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-3 sm:p-4 lg:p-6">
-      <h2 className="text-lg sm:text-xl font-semibold text-gray-900 mb-4 sm:mb-6">
+    <div className="bg-white rounded-lg shadow-sm border border-gray-200 dark:border-none  p-3 sm:p-4 lg:p-6 dark:bg-bgDarkTwo">
+      <h2 className="text-lg sm:text-xl font-semibold text-gray-900 mb-4 sm:mb-6 dark:text-white">
         Bildirishnomalar
       </h2>
       <NotificationTable

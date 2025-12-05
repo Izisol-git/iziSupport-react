@@ -2,6 +2,7 @@
 import { useEffect, useRef } from 'react';
 import { Chart as ChartJS } from 'chart.js';
 import type { CategoryStat } from '@/interface';
+import {useTheme} from "@/context/ThemeContext.tsx";
 
 interface FilteredCategoryChartProps {
   stats: CategoryStat[];
@@ -10,7 +11,7 @@ interface FilteredCategoryChartProps {
 const FilteredCategoryChart: React.FC<FilteredCategoryChartProps> = ({ stats }) => {
   const chartRef = useRef<ChartJS | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-
+  const {theme} = useTheme();
   useEffect(() => {
     if (chartRef.current) {
       chartRef.current.destroy();
@@ -36,7 +37,7 @@ const FilteredCategoryChart: React.FC<FilteredCategoryChartProps> = ({ stats }) 
           plugins: {
             legend: {
               position: 'bottom',
-              labels: { color: '#1f2937', font: { size: 12 } },
+              labels: { color: theme === 'light' ? '#1f2937' : '#fff', font: { size: 12 } },
             },
           },
         },
@@ -48,7 +49,7 @@ const FilteredCategoryChart: React.FC<FilteredCategoryChartProps> = ({ stats }) 
         chartRef.current.destroy();
       }
     };
-  }, [stats]);
+  }, [stats , theme]);
 
   return (
     <div className="h-64">

@@ -72,7 +72,7 @@ const UserModal: React.FC<ModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm px-4">
-      <div className="bg-white dark:bg-dark2 text-black dark:text-white rounded-[16px] p-6 w-full max-w-[90%] sm:max-w-[400px] shadow-lg transition-colors">
+      <div className="bg-white dark:bg-dark2 text-black dark:text-white rounded-[16px] p-6 w-full max-w-[90%] sm:max-w-[400px] shadow-lg transition-colors dark:bg-bgDarkTwo">
         <h2 className="text-lg sm:text-xl font-semibold mb-4">{title}</h2>
         {description && (
           <p className="mb-6 text-gray-600 dark:text-gray-300 text-sm sm:text-base">{description}</p>

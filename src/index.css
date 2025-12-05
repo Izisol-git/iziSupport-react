@@ -97,3 +97,46 @@ body.dark {
 * {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
+
+
+/* Calendar dark mode */
+.dark .calendar-custom {
+  background-color: #303030 !important;   /* bg-gray-800 */
+  color: #fff !important;
+  border: 1px solid  ;/* text-gray-200 */
+  border-color:  #f5f5f5 !important;       /* border-gray-700 */
+}
+
+.dark .calendar-custom .react-calendar__navigation button {
+  color: #e5e7eb !important;
+  background: transparent !important;
+}
+
+.dark .calendar-custom .react-calendar__tile {
+  background: transparent !important;
+  color: #d1d5db !important;     /* text-gray-300 */
+}
+
+.dark .calendar-custom .react-calendar__tile:hover {
+  background: #374151 !important;  /* hover bg */
+}
+
+.dark .calendar-custom .react-calendar__tile--active {
+  background: #303030 !important; /* blue-600 */
+  color: white !important;
+}
+
+.dark .calendar-custom .react-calendar__month-view__weekdays {
+  color: #9ca3af !important; /* weekday text */
+}
+
+.dark .calendar-custom .react-calendar__tile--range {
+  background: #303030 !important; /* range oraliq */
+  color: white !important;
+}
+
+.dark .calendar-custom .react-calendar__tile--rangeStart,
+.dark .calendar-custom .react-calendar__tile--rangeEnd {
+  background: #303030 !important;
+  color: white !important;
+}

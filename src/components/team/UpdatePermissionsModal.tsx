@@ -135,7 +135,7 @@ const UpdatePermissionsModal: React.FC<UpdatePermissionsModalProps> = ({
             </button>
             <button
               type="submit"
-              className="px-4 py-2 text-sm font-medium bg-blue text-white rounded hover:bg-blue focus:outline-none focus:ring-2 focus:ring-blue disabled:bg-blue"
+              className="px-4 py-2 text-sm font-medium bg-teal-500 text-white rounded hover:bg-blue focus:outline-none focus:ring-2 focus:ring-blue disabled:bg-blue"
               disabled={loading}
             >
               {loading ? "Updating..." : "Update Permissions"}

@@ -9,14 +9,16 @@ import CommentModal from "@/components/commentModal";
 
 import type { Ticket, Status, Column } from "@/interface";
 
-const columnOrder: Status[] = ["pending", "done", "canceled"];
+const columnOrder: Status[] = ["pending", "in_process" , "done", "canceled" ];
 
 const AddTicket: React.FC = () => {
   const { token, user } = useAuth();
   const [columns, setColumns] = useState<Record<Status, Column>>({
     pending: { id: "pending", title: "Pending", tickets: [] },
+    in_process: { id: "in_process", title: "in process", tickets: [] },
     done: { id: "done", title: "Done", tickets: [] },
     canceled: { id: "canceled", title: "Canceled", tickets: [] },
+
   });
   const [draggedTicket, setDraggedTicket] = useState<Ticket | null>(null);
   const [copiedId, setCopiedId] = useState<number | null>(null);
@@ -31,8 +33,7 @@ const AddTicket: React.FC = () => {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const [deleteTicketId, setDeleteTicketId] = useState<number | null>(null);
   const [filters, setFilters] = useState({
-    user_name: "",
-    description: "",
+    search:"",
     category_id: "",
     department: {
       id: "",
@@ -41,9 +42,12 @@ const AddTicket: React.FC = () => {
   });
   // Tuzatish: appliedFilters dan department_id ni olib tashlash
   const [appliedFilters, setAppliedFilters] = useState({
-    user_name: "",
-    description: "",
+    search:"",
     category_id: "",
+    department: {
+      id: "",
+      name: "",
+    },
   });
 
   const api = axios.create({
@@ -60,24 +64,38 @@ const AddTicket: React.FC = () => {
       setLoading(true);
       try {
         // Tuzatish: faqat mavjud filterlarni ishlatish
-        const query = new URLSearchParams(
-          Object.entries(appliedFilters).filter(([_, value]) => value !== "")
-        ).toString();
+        const params: Record<string, string> = {};
+
+        for (const [key, value] of Object.entries(appliedFilters)) {
+          if (key === "department") {
+            if (typeof value === "object" && value !== null && value.id) {
+              params["department_id"] = value.id;
+            }
+          } else if (typeof value === "string" && value !== "") {
+            params[key] = value;
+          }
+        }
+
+        const query = new URLSearchParams(params).toString();
+
+        console.log(query);
         const url = query ? `/tickets?${query}` : "/tickets";
         const res = await api.get<{ tickets: Ticket[] }>(url);
         const grouped: Record<Status, Ticket[]> = {
           pending: [],
+          in_process: [],
           done: [],
           canceled: [],
         };
+        console.log(res);
 
         const validTickets = res.data.tickets.filter(
           (ticket): ticket is Ticket =>
             ticket &&
             ticket.id != null &&
             ticket.status != null &&
-            ticket.user != null &&
-            ticket.category != null
+            ticket.user != null
+            // ticket.category != null
         );
 
         validTickets.forEach((ticket) => {
@@ -85,9 +103,11 @@ const AddTicket: React.FC = () => {
             grouped[ticket.status].push(ticket);
           }
         });
+        console.log(grouped);
 
         setColumns({
           pending: { id: "pending", title: "Pending", tickets: grouped.pending },
+          in_process: { id: "in_process", title: "in process", tickets: grouped.in_process },
           done: { id: "done", title: "Done", tickets: grouped.done },
           canceled: { id: "canceled", title: "Canceled", tickets: grouped.canceled },
         });
@@ -103,31 +123,39 @@ const AddTicket: React.FC = () => {
 
   // Tuzatish: TicketFilterProps bilan moslashtirish
   const handleFilterChange = (newFilters: {
-    user_name: string;
-    description: string;
+    search:string,
     category_id: string;
+    department: {
+      id: string;
+      name: string;
+    };
   }) => {
     setFilters({
-      user_name: newFilters.user_name,
-      description: newFilters.description,
+      search: newFilters.search,
       category_id: newFilters.category_id,
       department: {
-        id: "", // department_id yo'q, shuning uchun bo'sh
-        name: "",
+        id: newFilters.department.id, // department_id yo'q, shuning uchun bo'sh
+        name: newFilters.department.name,
       },
     });
   };
 
   // Tuzatish: TicketFilterProps bilan moslashtirish
   const handleFilterSubmit = (filters: {
-    user_name: string;
-    description: string;
+    search:string,
     category_id: string;
+    department: {
+      id: string;
+      name: string;
+    }
   }) => {
     setAppliedFilters({
-      user_name: filters.user_name,
-      description: filters.description,
+      search: filters.search,
       category_id: filters.category_id,
+      department: {
+        id: filters.department.id,
+        name: filters.department.name,
+      },
     });
   };
 
@@ -153,17 +181,7 @@ const AddTicket: React.FC = () => {
       file: file ? file.name : ticket.file,
     };
 
-    setColumns((prev) => {
-      const updated = { ...prev };
-      updated[ticket.status].tickets = updated[ticket.status].tickets.filter(
-        (t) => t.id !== ticket.id
-      );
-      updated[newStatus].tickets = [
-        ...updated[newStatus].tickets.filter((t) => t.id !== ticket.id),
-        updatedTicket,
-      ];
-      return updated;
-    });
+
 
     try {
       const formData = new FormData();
@@ -180,11 +198,22 @@ const AddTicket: React.FC = () => {
         },
       });
 
+      // setColumns((prev) => {
+      //   const updated = { ...prev };
+      //   updated[newStatus].tickets = updated[newStatus].tickets.map((t) =>
+      //     t.id === ticket.id ? { ...t, ...res.data.ticket } : t
+      //   );
+      //   return updated;
+      // });
       setColumns((prev) => {
         const updated = { ...prev };
-        updated[newStatus].tickets = updated[newStatus].tickets.map((t) =>
-          t.id === ticket.id ? { ...t, ...res.data.ticket } : t
+        updated[ticket.status].tickets = updated[ticket.status].tickets.filter(
+            (t) => t.id !== ticket.id
         );
+        updated[newStatus].tickets = [
+          ...updated[newStatus].tickets.filter((t) => t.id !== ticket.id),
+          updatedTicket,
+        ];
         return updated;
       });
 
@@ -192,7 +221,7 @@ const AddTicket: React.FC = () => {
     } catch (err) {
       console.error("Ticket yangilashda xatolik:", err);
       setColumns(previousColumns);
-      toast.error("Ticket yangilashda xato yuz berdi");
+      toast.error(err.response.data.message);
     } finally {
       setLoading(false);
       setUpdatingStatus(null);
@@ -222,7 +251,10 @@ const AddTicket: React.FC = () => {
 
     if (
       draggedTicket.status === "pending" &&
-      (newStatus === "done" || newStatus === "canceled") &&
+      (
+          // newStatus === "done" ||
+          newStatus === "canceled"
+      ) &&
       (!draggedTicket.response || !draggedTicket.file)
     ) {
       setModalTicket(draggedTicket);
@@ -285,7 +317,7 @@ const AddTicket: React.FC = () => {
 
   if (loading && !updatingStatus) {
     return (
-      <div className="flex justify-center items-center min-h-screen bg-white">
+      <div className="flex justify-center items-center min-h-screen bg-white dark:bg-bgDarkTwo">
         <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-purple-600"></div>
       </div>
     );
@@ -293,18 +325,18 @@ const AddTicket: React.FC = () => {
 
   return (
     <div className="min-h-screen ">
-      <main className="bg-white rounded-lg shadow-sm border border-gray-200 mx-2 sm:mx-4 lg:mx-auto   p-4 sm:p-6 w-full">
+      <main className="bg-white rounded-lg shadow-sm border border-gray-200 mx-2 sm:mx-4 lg:mx-auto   p-4 sm:p-6 w-full dark:bg-bgDarkTwo">
         <div className="lg:hidden mb-4 pb-4 border-b border-gray-200">
-          <h1 className="text-2xl font-bold text-gray-900 mb-2">Ticket Dashboard</h1>
-          <p className="text-gray-600 text-sm">Ticketlarni boshqaring va kuzating</p>
+          <h1 className="text-2xl font-bold text-gray-900 mb-2 dark:text-gray-300">Ticket Dashboard</h1>
+          <p className="text-gray-600 text-sm dark:text-gray-300">Ticketlarni boshqaring va kuzating</p>
         </div>
 
-        <div className="mb-6">
+        <div className="mb-6 ">
           <TicketFilter
             filters={{
-              user_name: filters.user_name,
-              description: filters.description,
+              search: filters.search,
               category_id: filters.category_id,
+              department:filters.department
             }}
             onFilterChange={handleFilterChange}
             onSubmit={handleFilterSubmit}
@@ -337,7 +369,7 @@ const AddTicket: React.FC = () => {
         )}
 
         {showDeleteModal && deleteTicketId && (
-          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4 ">
             <div className="bg-white rounded-lg p-4 sm:p-6 w-full max-w-sm shadow-xl">
               <div className="flex justify-between items-center mb-4">
                 <h3 className="text-lg sm:text-xl font-semibold text-gray-900">
@@ -412,7 +444,7 @@ const AddTicket: React.FC = () => {
           </div>
         )}
 
-        <div className="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2 w1500:grid-cols-4 ">
           {columnOrder.map((status) => (
             <TicketColumn
               key={status}

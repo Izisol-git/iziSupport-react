@@ -1,9 +1,13 @@
 // components/EmptyChat.tsx
 import React from 'react';
 
-export const EmptyChat: React.FC = () => {
+interface NewChatModalProps {
+    setShowNewChat: (val:boolean) => void;
+}
+
+export const EmptyChat: React.FC<NewChatModalProps> = ({setShowNewChat}) => {
   return (
-    <div className="flex flex-col items-center justify-center h-full text-gray-500 bg-[#f0f2f5] p-4">
+    <div className="flex flex-col items-center justify-center h-full text-gray-500 bg-[#f0f2f5] p-4 dark:bg-bgDarkTwo !py-3">
       {/* Main Icon */}
       <div className="mb-6">
         <div className="text-6xl">💭</div>
@@ -26,7 +30,7 @@ export const EmptyChat: React.FC = () => {
           <div className="w-16 h-12 bg-white rounded-2xl shadow-lg opacity-30 transform rotate-6"></div>
         </div>
         <div className="absolute -bottom-4 -left-4">
-          <div className="w-12 h-10 bg-blue-500 rounded-xl shadow-lg opacity-20 transform -rotate-3"></div>
+          <div className="w-12 h-10 bg-whatsapp-green rounded-xl shadow-lg opacity-20 transform -rotate-3"></div>
         </div>
         
         {/* Central Chat Icon */}
@@ -49,10 +53,10 @@ export const EmptyChat: React.FC = () => {
 
       {/* Action Buttons */}
       <div className="flex space-x-3 mb-6">
-        <button className="px-4 py-2 bg-white hover:bg-gray-50 text-gray-700 text-sm font-medium rounded-full border border-gray-300 shadow-sm transition-all duration-200 hover:shadow-md transform hover:-translate-y-0.5">
+        <button onClick={()=> setShowNewChat(true)}  className="px-4 py-2 bg-white hover:bg-gray-50 text-gray-700 text-sm font-medium rounded-full border border-gray-300 shadow-sm transition-all duration-200 hover:shadow-md transform hover:-translate-y-0.5">
           📝 New Message
         </button>
-        <button className="px-4 py-2 bg-white hover:bg-gray-50 text-gray-700 text-sm font-medium rounded-full border border-gray-300 shadow-sm transition-all duration-200 hover:shadow-md transform hover:-translate-y-0.5">
+        <button onClick={()=> setShowNewChat(true)} className="px-4 py-2 bg-white hover:bg-gray-50 text-gray-700 text-sm font-medium rounded-full border border-gray-300 shadow-sm transition-all duration-200 hover:shadow-md transform hover:-translate-y-0.5">
           👥 New Group
         </button>
       </div>
